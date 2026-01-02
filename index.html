@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Meeting Services - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* =====================================================
+        GLOBAL RESET & BASE
+        ===================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #020617;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================
+        COMMON UTILITIES
+        ===================================================== */
+        section {
+            padding: 100px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight {
+            color: #4fd1c5;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        /* =====================================================
+        SCROLL ANIMATIONS
+        ===================================================== */
+        .section-animate,
+        .animate-box,
+        .animate-title,
+        .animate-text,
+        .animate-fade,
+        .animate-left,
+        .animate-right {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(.4,0,.2,1);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-left {
+            transform: translateX(-80px);
+        }
+
+        .animate-right {
+            transform: translateX(80px);
+        }
+
+        .animate-left.show,
+        .animate-right.show {
+            transform: translateX(0);
+        }
+
+        /* =====================================================
+        HERO SECTION
+        ===================================================== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            /* background: linear-gradient(rgba(2,6,23,0.8),rgba(2,6,23,0.9) ); */
+            background: linear-gradient(hsla(0, 12%, 97%, 0.5),rgba(2,6,23,0.9));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 4rem);
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            margin: 30px auto;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        /* =====================================================
+        SECTION BACKGROUNDS
+        ===================================================== */
+        .horizontal {
+            background: linear-gradient(135deg, #020617, #061a2f);
+        }
+
+        .services {
+            background: linear-gradient(135deg, #0b132b, #1c2541);
+        }
+
+        .features {
+            background: linear-gradient(135deg, #020617, #0b1c2d);
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, #0b132b, #1c1f3a);
+        }
+
+        .why-choose {
+            background: linear-gradient(135deg, #020617, #0e1629);
+        }
+
+        .clients {
+            background: linear-gradient(135deg, #020617, #0b1c2d);
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #0b132b, #13294b);
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #020617, #0e1629);
+        }
+
+        /* =====================================================
+        MARQUEE
+        ===================================================== */
+        .horizontal {
+            white-space: nowrap;
+            padding: 50px 0;
+        }
+
+        .scroll-track {
+            display: inline-flex;
+            gap: 80px;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* =====================================================
+        GRIDS & CARDS
+        ===================================================== */
+        .services-grid,
+        .features-grid,
+        .why-grid,
+        .client-grid,
+        .stats-grid,
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+        }
+
+        .service-box,
+        .feature-box,
+        .why-box,
+        .client-box,
+        .stat-box,
+        .testimonial-box {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 45px 30px;
+            text-align: center;
+            transition: all 0.45s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-box:hover,
+        .feature-box:hover,
+        .why-box:hover,
+        .client-box:hover,
+        .stat-box:hover,
+        .testimonial-box:hover {
+            transform: translateY(-15px) scale(1.04);
+            background: rgba(79,209,197,0.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border-color: rgba(79,209,197,0.3);
+        }
+
+        .feature-box i,
+        .why-box i {
+            font-size: 2.5rem;
+            color: #4fd1c5;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3,
+        .why-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* =====================================================
+        IMAGE SECTIONS
+        ===================================================== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .features-image {
+            height: 420px;
+            border-radius: 30px;
+            background: url("second1.webp") center/cover no-repeat;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            transition: transform 0.6s ease;
+        }
+
+        .features-image:hover {
+            transform: scale(1.06) rotate(1deg);
+        }
+
+        /* =====================================================
+        BUTTONS
+        ===================================================== */
+        .btn {
+            padding: 15px 40px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #4fd1c5;
+            color: #4fd1c5;
+        }
+
+        .btn-accent {
+            background: #4fd1c5;
+            color: #000;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .btn:hover {
+            transform: translateY(-6px) scale(1.06);
+            box-shadow: 0 20px 50px rgba(79,209,197,0.5);
+        }
+
+        /* Pulse ring */
+        .btn-animate::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 60px;
+            border: 2px solid rgba(255,255,255,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* =====================================================
+        TESTIMONIAL STYLES
+        ===================================================== */
+        .testimonial-box {
+            text-align: left;
+            padding: 40px 35px;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-author h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-author span {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* =====================================================
+        STATS COUNTER
+        ===================================================== */
+        .stat-box h3 {
+            font-size: 3.5rem;
+            color: #4fd1c5;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .stat-box span {
+            font-size: 1.8rem;
+            color: #4fd1c5;
+        }
+
+        .stat-box p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* =====================================================
+        CLIENT LOGOS
+        ===================================================== */
+        .client-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+        }
+
+        .client-logo img {
+            max-width: 180px;
+            max-height: 80px;
+            filter: grayscale(100%) brightness(200%);
+            opacity: 0.8;
+            transition: all 0.4s ease;
+        }
+
+        .client-box:hover .client-logo img {
+            filter: grayscale(0%) brightness(100%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* =====================================================
+        PAGE LOADER
+        ===================================================== */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0a1f44, #001f2d);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #page-loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-box {
+            text-align: center;
+            color: #fff;
+            animation: fadeScale 1s ease forwards;
+        }
+
+        .loader-logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            animation: glowText 2s infinite alternate;
+        }
+
+        .loader-bar {
+            width: 220px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto 15px;
+        }
+
+        .loader-bar span {
+            display: block;
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, #00aaff, #00ffaa);
+            animation: loadingBar 1.5s infinite;
+        }
+
+        .loader-box p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        @keyframes loadingBar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px rgba(0,170,255,0.4); }
+            to   { text-shadow: 0 0 25px rgba(0,255,170,0.9); }
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        /* =====================================================
+        RESPONSIVE
+        ===================================================== */
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 6%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .features {
+                gap: 40px;
+            }
+
+            .scroll-track {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .service-box,
+            .feature-box,
+            .why-box,
+            .client-box,
+            .stat-box,
+            .testimonial-box {
+                padding: 30px 20px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div id="header-placeholder"></div>
+
+    <!-- PAGE LOADER -->
+    <div id="page-loader">
+        <div class="loader-box">
+            <div class="loader-logo">MEETECH</div>
+            <div class="loader-bar">
+                <span></span>
+            </div>
+            <p>Loading IT Meeting Solutions...</p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+    1. HERO SECTION (BG VIDEO + ANIMATED TEXT)
+    ===================================================== -->
+    <section class="hero section-animate">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="itmeeting3.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="line animate-text">Advanced IT Meeting</span>
+                <span class="line highlight animate-text">Solutions for Modern Enterprises</span>
+            </h1>
+
+            <p class="hero-sub animate-fade">
+                Transform your business communications with secure, scalable, 
+                and intelligent meeting solutions designed for the digital era.
+            </p>
+
+            <button class="btn btn-primary btn-animate" onclick="location.href='404error.html'">
+                Book a Demo <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    2. HORIZONTAL SCROLL SERVICES
+    ===================================================== -->
+    <section class="horizontal section-animate">
+        <div class="scroll-wrapper">
+            <div class="scroll-track animate-marquee">
+                <span>Video Conferencing</span>
+                <span>Webinar Solutions</span>
+                <span>Cloud Meetings</span>
+                <span>Virtual Events</span>
+                <span>Collaboration Tools</span>
+                <span>Enterprise Audio</span>
+                <span>Smart Conference Rooms</span>
+                <span>Meeting Analytics</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    3. SERVICES (ICON CARDS)
+    ===================================================== -->
+    <section class="services section-animate">
+        <h2 class="section-title animate-title">
+            Our <span class="highlight">Meeting Services</span>
+        </h2>
+
+        <div class="services-grid">
+            <div class="service-box animate-box">
+                <i class="fas fa-video"></i>
+                <h3>HD Video Conferencing</h3>
+                <p>Cinema-quality video meetings with crystal clear audio</p>
+            </div>
+            <div class="service-box animate-box">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Meetings</h3>
+                <p>End-to-end encryption and enterprise-grade security</p>
+            </div>
+            <div class="service-box animate-box">
+                <i class="fas fa-cloud"></i>
+                <h3>Cloud Integration</h3>
+                <p>Seamless integration with all major cloud platforms</p>
+            </div>
+            <div class="service-box animate-box">
+                <i class="fas fa-users"></i>
+                <h3>Virtual Events</h3>
+                <p>Large-scale webinar and virtual event hosting</p>
+            </div>
+            <div class="service-box animate-box">
+                <i class="fas fa-chart-line"></i>
+                <h3>Meeting Analytics</h3>
+                <p>Advanced analytics and meeting insights</p>
+            </div>
+            <div class="service-box animate-box">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock technical support and assistance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    4. FEATURES (IMAGE + CONTENT)
+    ===================================================== -->
+    <section class="features section-animate">
+        <div class="features-image animate-left"></div>
+
+        <div class="features-content animate-right">
+            <h2 class="section-title">
+                Smart <span class="highlight">Meeting Features</span>
+            </h2>
+
+            <p>
+                Experience the future of business communications with AI-powered
+                meeting tools, real-time collaboration, and intelligent automation.
+            </p>
+
+            <div class="features-grid" style="margin-top: 40px;">
+                <div class="feature-box">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Assistant</h3>
+                    <p>Smart meeting summaries and action items</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-sync-alt"></i>
+                    <h3>Real-time Sync</h3>
+                    <p>Instant synchronization across all devices</p>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary btn-animate" onclick="location.href='404error.html'" style="margin-top: 40px;">
+                Explore All Features
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    5. WHY CHOOSE US
+    ===================================================== -->
+    <section class="why-choose section-animate">
+        <h2 class="section-title animate-title">
+            Why <span class="highlight">Choose Our Solutions</span>
+        </h2>
+
+        <div class="why-grid">
+            <div class="why-box animate-box">
+                <i class="fas fa-bolt"></i>
+                <h3>99.9% Uptime</h3>
+                <p>Guaranteed reliability for critical meetings</p>
+            </div>
+            <div class="why-box animate-box">
+                <i class="fas fa-lock"></i>
+                <h3>Bank-level Security</h3>
+                <p>Military-grade encryption and compliance</p>
+            </div>
+            <div class="why-box animate-box">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <h3>Scalable Solutions</h3>
+                <p>From 10 to 10,000 participants</p>
+            </div>
+            <div class="why-box animate-box">
+                <i class="fas fa-globe"></i>
+                <h3>Global Coverage</h3>
+                <p>Servers across 50+ countries</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    6. TESTIMONIALS
+    ===================================================== -->
+    <section class="testimonials section-animate">
+        <h2 class="section-title animate-title">
+            Client <span class="highlight">Success Stories</span>
+        </h2>
+
+        <div class="testimonial-grid">
+            <div class="testimonial-box animate-box">
+                <p class="testimonial-text">
+                    "The migration to their IT meeting platform was seamless. Our global teams 
+                    now collaborate more effectively than ever before."
+                </p>
+                <div class="testimonial-author">
+                    <div>
+                        <h4>Sarah Johnson</h4>
+                        <span>CTO, GlobalTech Inc.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-box animate-box">
+                <p class="testimonial-text">
+                    "Enterprise security was our top concern. Their solution provided 
+                    military-grade encryption without compromising on user experience."
+                </p>
+                <div class="testimonial-author">
+                    <div>
+                        <h4>Michael Chen</h4>
+                        <span>Security Director, FinSecure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-box animate-box">
+                <p class="testimonial-text">
+                    "The scalability allowed us to host 5,000-person virtual events 
+                    with zero technical issues. Truly impressive platform."
+                </p>
+                <div class="testimonial-author">
+                    <div>
+                        <h4>Emma Rodriguez</h4>
+                        <span>Events Manager, MegaCorp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    7. CLIENTS
+    ===================================================== -->
+    <section class="clients section-animate">
+        <h2 class="section-title animate-title">
+            Trusted by <span class="highlight">Industry Leaders</span>
+        </h2>
+
+        <div class="client-grid">
+            <div class="client-box animate-box">
+                <div class="client-logo">
+                    <img src="Itm1.webp" alt="Google">
+                </div>
+            </div>
+            <div class="client-box animate-box">
+                <div class="client-logo">
+                    <img src="itm2.webp" alt="Microsoft">
+                </div>
+            </div>
+            <div class="client-box animate-box">
+                <div class="client-logo">
+                    <img src="itm3.webp" alt="Netflix">
+                </div>
+            </div>
+            <div class="client-box animate-box">
+                <div class="client-logo">
+                    <img src="itm4.webp" alt="Amazon">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    8. STATS COUNTER
+    ===================================================== -->
+    <section class="stats section-animate">
+        <h2 class="section-title animate-title">
+            Our <span class="highlight">Impact</span>
+        </h2>
+
+        <div class="stats-grid">
+            <div class="stat-box animate-box">
+                <h3 class="count" data-target="5000">0</h3>
+                <p>Successful Deployments</p>
+            </div>
+            <div class="stat-box animate-box">
+                <h3 class="count" data-target="1200">0</h3>
+                <span>+</span>
+                <p>Enterprise Clients</p>
+            </div>
+            <div class="stat-box animate-box">
+                <h3 class="count" data-target="99">0</h3>
+                <span>%</span>
+                <p>Uptime SLA</p>
+            </div>
+            <div class="stat-box animate-box">
+                <h3 class="count" data-target="50">0</h3>
+                <span>+</span>
+                <p>Countries Served</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+    9. CTA SECTION
+    ===================================================== -->
+    <section class="cta section-animate">
+        <div class="cta-content animate-fade" style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">
+                Ready to Transform <span class="highlight">Your Meetings?</span>
+            </h2>
+            
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">
+                Join thousands of enterprises that trust our IT meeting solutions
+                for secure, scalable, and intelligent communication.
+            </p>
+
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-animate" onclick="location.href='404error.html'">
+                    Schedule a Demo <i class="fas fa-calendar-alt"></i>
+                </button>
+                <button class="btn btn-outline btn-animate" onclick="location.href='404error.html'">
+                    Contact Sales <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                // Header Interactions
+                const menuBtn = document.querySelector('.menu-btn');
+                const homeArrow = document.querySelector('.home-link span');
+
+                menuBtn?.addEventListener('click', () => {
+                    document.getElementById('navBar').classList.toggle('active');
+                });
+
+                homeArrow?.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const li = event.target.closest('li');
+                    li.classList.toggle('show-submenu');
+                });
+            });
+
+        // Load footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+
+                // Subscribe button JS (after footer is loaded)
+                const subscribeBtn = document.getElementById('subscribeButton');
+                const emailInput = document.getElementById('newsletterEmail');
+                const emailError = document.getElementById('emailError');
+
+                subscribeBtn?.addEventListener('click', function(e) {
+                    const email = emailInput.value.trim();
+                    const valid = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+                    if (valid.test(email)) {
+                        // Redirect to 404error.html only if email is valid
+                        window.location.href = '404error.html';
+                    } else {
+                        e.preventDefault();
+                        emailError.style.display = 'block';
+                        emailInput.style.border = '2px solid #ff7a00';
+                    }
+                });
+
+                emailInput?.addEventListener('input', function() {
+                    emailError.style.display = 'none';
+                    emailInput.style.border = 'none';
+                });
+            });
+
+        // ================= PAGE LOADER TIMING =================
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            
+            // Small delay for smooth UX
+            setTimeout(() => {
+                loader.classList.add('hide');
+                // Start counter animation after loader hides
+                setTimeout(startCounters, 300);
+            }, 1200);
+        });
+
+        // ================= SCROLL ANIMATIONS =================
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                    } else {
+                        entry.target.classList.remove("show");
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        // Observe everything animated
+        document.querySelectorAll(
+            ".section-animate, .animate-box, .animate-title, .animate-text, .animate-fade, .animate-left, .animate-right"
+        ).forEach(el => observer.observe(el));
+
+        // ================= COUNTER ANIMATION =================
+        let countersStarted = false;
+
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+
+            const counters = document.querySelectorAll('.count');
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const speed = 2000; // Animation duration in ms
+                const increment = target / (speed / 16); // 60fps
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Start counters when stats section is visible
+        const statsObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersStarted) {
+                        startCounters();
+                    }
+                });
+            },
+            { threshold: 0.5 }
+        );
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // ================= MARQUEE ANIMATION =================
+        const marqueeTrack = document.querySelector('.scroll-track');
+        if (marqueeTrack) {
+            // Clone content for seamless loop
+            const content = marqueeTrack.innerHTML;
+            marqueeTrack.innerHTML = content + content;
+        }
+
+        // ================= HOVER EFFECTS FOR CARDS =================
+        const cards = document.querySelectorAll('.service-box, .feature-box, .why-box, .client-box, .stat-box, .testimonial-box');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.04)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // ================= SMOOTH SCROLL FOR ANCHORS =================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ================= RESPONSIVE MENU (if needed) =================
+        function handleResponsiveMenu() {
+            const navBar = document.getElementById('navBar');
+            if (window.innerWidth <= 768 && navBar) {
+                navBar.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('resize', handleResponsiveMenu);
+        window.addEventListener('load', handleResponsiveMenu);
+    </script>
+</body>
+</html>
